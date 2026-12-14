@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151713">
+  <meta name="description" content="从照片生成会开合的纸艺建筑。交互探索祈年殿与故宫午门，了解 Popup Agent 与 Popup SDK。">
+  <meta property="og:title" content="折境 · Popup Lab">
+  <meta property="og:description" content="拖动书页，展开祈年殿与故宫午门。">
+  <meta property="og:image" content="https://kleinchen-yolo.github.io/popup-lab/assets/hall-poster.webp">
+  <title>折境 · Popup Lab</title>
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./src/style.css">
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#demo">跳至互动演示</a>
+  <header class="site-header shell" id="top">
+    <a class="brand" href="#top" aria-label="折境首页"><span class="brand-icon" aria-hidden="true"></span><span>折境<small>POPUP LAB</small></span></a>
+    <nav aria-label="主导航">
+      <a href="#cases">地标案例</a>
+      <a href="#agent">Agent 设计</a>
+      <a href="#sdk">Popup SDK</a>
+    </nav>
+    <a class="github-link" href="https://github.com/KleinChen-yolo/popup-lab">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="hero shell" id="demo" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><i></i> POPUP V2</p>
+        <h1 id="hero-title">会开合的<br><em>建筑</em></h1>
+        <p class="hero-lead">从一张照片生成能随书页开合的纸艺模型。拖动角度，亲手展开祈年殿与故宫午门。</p>
+        <button class="button open-button" id="hero-play" type="button"><span aria-hidden="true">▶</span> 播放书页开合</button>
+      </div>
+      <div class="demo" aria-label="立体书互动演示">
+        <div class="stage" id="stage">
+          <div class="stage-grid" aria-hidden="true"></div>
+          <img class="stage-poster" id="stage-poster" src="./assets/hall-poster.webp" width="1280" height="864" alt="祈年殿立体书展开状态">
+          <div id="canvas-host" class="canvas-host"></div>
+          <video id="stage-video" class="stage-video" src="./assets/hall.mp4" poster="./assets/hall-poster.webp" muted playsinline controls preload="none" hidden aria-label="书页开合视频"></video>
+          <div class="stage-top">
+            <div class="stage-state"><i></i><span id="stage-state">加载互动模型</span></div>
+            <div class="mode-group" aria-label="演示模式">
+              <button type="button" data-mode="3d" aria-pressed="true">3D</button>
+              <button type="button" data-mode="film" aria-pressed="false">实录</button>
+            </div>
+          </div>
+          <div class="stage-bottom" id="stage-bottom">
+            <span id="stage-help">拖动画面旋转视角</span>
+            <button class="ink-toggle" type="button" id="ink-toggle" aria-pressed="false" title="切换白模">
+              <span class="ink-dot" aria-hidden="true"></span> <span id="ink-text">印刷版</span>
+            </button>
+          </div>
+        </div>
+        <div class="deck-controls">
+          <div class="case-tabs" aria-label="切换地标">
+            <button type="button" data-case="hall" aria-pressed="true">祈年殿</button>
+            <button type="button" data-case="gate" aria-pressed="false">午门</button>
+          </div>
+          <div class="scrubber" id="scrubber">
+            <button class="play-control" type="button" id="play-control" aria-label="播放书页开合"><span aria-hidden="true">▶</span></button>
+            <label class="sr-only" for="angle">书页开合角度</label>
+            <input type="range" id="angle" min="0" max="180" step="1" value="180">
+            <output id="angle-value" for="angle">180°</output>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <a href="#cases" class="scroll-link"><span aria-hidden="true">↓</span> 看两座建筑如何成形</a>
+        <span><b>38</b> 个开合采样角度 <span class="dot">·</span> <b>7 s</b> 一次开合实录</span>
+      </div>
+    </section>
+
+    <section class="cases" id="cases" aria-labelledby="cases-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow"><i></i> CASE STUDIES</p><h2 id="cases-title">两座地标，两种纸上结构</h2></div>
+          <p>圆台基沿半径层层收拢，方城楼沿主轴两侧展开。两件作品都由实际裁切轮廓和折叠连接形成。</p>
+        </div>
+        <div class="case-grid">
+          <article class="case-card">
+            <button class="case-art" type="button" data-open-case="hall" aria-label="在互动模型中打开祈年殿">
+              <img src="./assets/hall-poster.webp" alt="祈年殿圆形台基的展开效果" width="1280" height="864" loading="lazy">
+              <span class="case-view" aria-hidden="true">↗</span>
+            </button>
+            <div class="case-copy">
+              <div class="case-name"><h3>祈年殿</h3><span>TEMPLE OF HEAVEN</span></div>
+              <p>三层同心圆台基沿弧线收拢，中央直梯接入正面开口，上方三重圆屋顶随书页抬起。</p>
+              <div class="case-detail"><span>台基从下到上</span><b>155 / 143 / 129 mm</b></div>
+              <a href="./assets/hall.mp4" class="text-link" target="_blank" rel="noopener">观看开合实录 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="case-card">
+            <button class="case-art" type="button" data-open-case="gate" aria-label="在互动模型中打开故宫午门">
+              <img src="./assets/gate-poster.webp" alt="故宫午门城楼与桥栏的展开效果" width="1280" height="864" loading="lazy">
+              <span class="case-view" aria-hidden="true">↗</span>
+            </button>
+            <div class="case-copy">
+              <div class="case-name"><h3>故宫午门</h3><span>MERIDIAN GATE</span></div>
+              <p>中央城楼与五个门洞共轴，两侧楼亭同宽同高。双层屋檐由连接在真实纸片上的坡面构成。</p>
+              <div class="case-detail"><span>左右楼亭屋顶宽度</span><b>30.72 = 30.72 mm</b></div>
+              <a href="./assets/gate.mp4" class="text-link" target="_blank" rel="noopener">观看开合实录 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <div class="comparison">
+          <div class="comparison-text">
+            <p class="eyebrow"><i></i> REVISION</p>
+            <h3>从能认出，<br>到能对上。</h3>
+            <p id="compare-description">早期午门模型把透视差异做进了实体。拖动分割线，对比 Agent 修订前后的正视图，观察中央轴线、两侧楼亭和屋檐轮廓。</p>
+            <div class="compare-cases" aria-label="选择前后对比案例">
+              <button type="button" data-compare-case="gate" aria-pressed="true">午门</button>
+              <button type="button" data-compare-case="hall" aria-pressed="false">祈年殿</button>
+            </div>
+            <div class="comparison-legend"><span>原稿</span><span>修订稿</span></div>
+          </div>
+          <div class="compare-view" id="compare-view">
+            <img id="compare-before" src="./assets/gate-previous.webp" alt="旧稿正视图，左右楼亭宽高不一致" loading="lazy">
+            <div class="compare-after"><img id="compare-after" src="./assets/gate-front.webp" alt="新版正视图，两侧楼亭镜像对称" loading="lazy"></div>
+            <div class="compare-line" aria-hidden="true"><span>‹ ›</span></div>
+            <label class="sr-only" for="compare">拖动对比原稿和修订稿</label>
+            <input id="compare" type="range" min="0" max="100" value="48">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="agent-section" id="agent" aria-labelledby="agent-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="eyebrow"><i></i> AGENT DESIGN</p><h2 id="agent-title">会复查的设计 Agent</h2></div>
+          <p>生成纸样和验收由不同环节完成。发现穿插、松动或造型偏差时，验收记录会回到下一轮修改。</p>
+        </div>
+        <div class="workflow" aria-label="Agent 工作流">
+          <div class="flow-tabs" role="tablist" aria-label="工作流步骤">
+            <button role="tab" aria-selected="true" aria-controls="flow-panel" id="flow-read" data-step="read"><span>01</span> 读图</button>
+            <button role="tab" aria-selected="false" aria-controls="flow-panel" id="flow-build" data-step="build" tabindex="-1"><span>02</span> 建模</button>
+            <button role="tab" aria-selected="false" aria-controls="flow-panel" id="flow-check" data-step="check" tabindex="-1"><span>03</span> 验算</button>
+            <button role="tab" aria-selected="false" aria-controls="flow-panel" id="flow-revise" data-step="revise" tabindex="-1"><span>04</span> 复评与修订</button>
+          </div>
+          <div class="flow-panel" id="flow-panel" role="tabpanel" aria-labelledby="flow-read" tabindex="0">
+            <div class="flow-copy">
+              <span class="flow-meta" id="flow-meta">INPUT / PART INVENTORY</span>
+              <h3 id="flow-title">找出决定辨识度的部件</h3>
+              <p id="flow-description">从图像提取轮廓、部件数、主轴以及遮挡关系。祈年殿的三重屋檐、圆台基与双跑楼梯进入同一份建模清单。</p>
+            </div>
+            <div class="flow-proof">
+              <img id="flow-image" src="./assets/hall-front.webp" alt="祈年殿正视白模，显示部件轮廓" width="620" height="350">
+              <span id="flow-caption">祈年殿 · 白模正视</span>
+            </div>
+          </div>
+        </div>
+        <div class="acceptance">
+          <div><strong>3/4</strong><span>白模与印刷版独立评分</span></div>
+          <div><strong>22/32</strong><span>两例最终结构覆盖</span></div>
+          <div><strong>38</strong><span>每例开合采样角度</span></div>
+          <p>两例均通过版本验收中的视觉、场景与采样开合检查。厚纸闭合仿真尚未通过。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sdk-section shell" id="sdk" aria-labelledby="sdk-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><i></i> POPUP SDK</p><h2 id="sdk-title">把几何写成纸样</h2></div>
+        <p>SDK 描述纸上的裁切与连接，并把结构编译成材料坐标、折线、胶位，以及由书页驱动的运动图。</p>
+      </div>
+      <div class="sdk-grid">
+        <div class="sdk-code">
+          <div class="code-header"><i></i><span>简化构造示例</span><button type="button" id="copy-code">复制代码</button></div>
+          <pre><code id="sdk-example"><span class="comment"># u 为宽度，z 为高度，k 为深度层</span>
+<span class="call">face</span>(<span class="string">'portal'</span>, <span class="string">'wall'</span>, <span class="number">1</span>, outline, holes=[arch])
+<span class="call">deck</span>(<span class="string">'terrace'</span>, <span class="string">'base'</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">34</span>, <span class="number">3</span>, <span class="number">117</span>)
+<span class="call">roof</span>(<span class="string">'upper-eaves'</span>, <span class="string">'roof'</span>, <span class="number">0</span>, <span class="number">1</span>,
+     <span class="number">54.8</span>, <span class="number">59.5</span>, <span class="number">43</span>, <span class="number">76</span>, apex=<span class="number">0.48</span>)</code></pre>
+        </div>
+        <dl class="primitives">
+          <div><dt><code>face</code><span>裁切轮廓</span></dt><dd>在真实纸片上切出窗格和拱洞，保留需要打开的空间。</dd></div>
+          <div><dt><code>deck</code><span>水平承台</span></dt><dd>跨接两层支承面，形成台阶、露台或纸桥的落脚面。</dd></div>
+          <div><dt><code>roof</code><span>联动屋面</span></dt><dd>两片有实长的纸面沿折线相接，屋脊由支承与书页运动带动。</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell">
+      <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true"></span><span>折境<small>POPUP LAB</small></span></a>
+      <p>从参考图到可开合的纸艺建筑</p>
+      <a href="https://github.com/KleinChen-yolo/popup-lab">项目展示源码 <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>
